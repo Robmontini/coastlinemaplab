@@ -528,45 +528,71 @@ f'''
 
 
 # ------------------------------------------------------------------ TRAIL GEAR
-# Amazon buttons use the "affiliate" keys in config.js. Until you are approved
-# by Amazon, they open a plain Amazon search (no commission). After approval,
-# paste each product's SiteStripe link into config.js. Do not show prices here:
+# Amazon buttons use the "affiliate" keys in config.js. Each link carries the
+# Associates tag coastlinemapl-20, so qualifying purchases earn commission. Do not show prices here:
 # Amazon's rules don't allow hand-typed prices on your site.
 def gear(aff, tag, name, why, tip):
     return (f'<div class="kit-item reveal"><span class="tag">{tag}</span><div><h3>{name}</h3><p>{why}</p>'
             f'<p class="gear-tip"><strong>Mapmaker tip:</strong> {tip}</p></div>'
             f'<a class="btn btn-ghost" data-aff="{aff}" href="#" target="_blank" rel="sponsored noopener noreferrer">See on Amazon ↗</a></div>')
 
-def gear_group(title, intro, items):
-    return (f'  <div class="section-head reveal" style="margin-top:var(--space-16);margin-bottom:var(--space-4)"><h2>{title}</h2><p class="muted">{intro}</p></div>\n'
+def gear_group(title, intro, items, anchor=''):
+    idattr = f' id="{anchor}"' if anchor else ''
+    return (f'  <div class="section-head reveal"{idattr} style="margin-top:var(--space-16);margin-bottom:var(--space-4);scroll-margin-top:96px"><h2>{title}</h2><p class="muted">{intro}</p></div>\n'
             f'  <div class="kit">\n    ' + '\n    '.join(items) + '\n  </div>\n')
 
 TRAIL_GEAR = (
 '<section class="page-hero night"><div class="wrap">\n'
 '  <p class="eyebrow">Trail Gear · As seen on my TikTok</p>\n'
 '  <h1>What a mapmaker carries on the trail.</h1>\n'
-'  <p class="lede">The navigation and trail gear I use when I hike and map redwood and coastal trails. Short, honest notes on why each one is in my pack.</p>\n'
+'  <p class="lede">The navigation, safety, and trail gear I use when I hike and map redwood and coastal trails. Short, honest notes on why each one is in my pack.</p>\n'
 '</div></section>\n'
 '<section class="section"><div class="wrap--narrow">\n'
-'  <p class="disclosure reveal"><span><strong>Affiliate disclosure.</strong> As an Amazon Associate I earn from qualifying purchases. If you buy through these links, I may earn a small commission at no extra cost to you.</span></p>\n'
+'  <p class="disclosure reveal"><span><strong>Affiliate disclosure.</strong> As an Amazon Associate I earn from qualifying purchases. If you buy through these links, I may earn a small commission at no extra cost to you. Check Amazon for today’s price.</span></p>\n'
+'  <nav class="gear-jump reveal" aria-label="Jump to a section"><a href="#find">Find your way</a><a href="#sat">Satellite &amp; radio</a><a href="#power">Power</a><a href="#light">Light &amp; warmth</a><a href="#water">Water &amp; safety</a><a href="#trail">On the trail</a></nav>\n'
 + gear_group('Find your way', 'A phone is great until the battery or signal quits. These are my backups.', [
     gear('amz-compass', 'Compass', 'Suunto A-10 baseplate compass', 'A simple, reliable compass made for reading paper maps.', 'Set it on a printed trail map and turn both until north lines up. That one move makes a map make sense.'),
     gear('amz-etrex-se', 'GPS', 'Garmin eTrex SE handheld GPS', 'A budget GPS that runs on two AA batteries for days.', 'Record your hike as a track, then open it in QGIS and turn it into your own trail map.'),
     gear('amz-etrex-32x', 'GPS', 'Garmin eTrex 32x handheld GPS', 'Adds topo maps, an electronic compass, and an altimeter.', 'The altimeter lets you build an elevation profile of your hike.'),
-    gear('amz-inreach', 'Safety', 'Garmin inReach Mini 2', 'Satellite texting and SOS where there is no cell signal. Needs a subscription.', 'Worth it if you hike alone or go off-trail in the backcountry.'),
-])
+    gear('amz-gpsmap-65s', 'GPS', 'Garmin GPSMAP 65s', 'Multi-band GPS that holds a better signal in canyons and under thick canopy.', 'My pick for redwood forests, where cheaper units drift.'),
+    gear('amz-instinct', 'GPS watch', 'Garmin Instinct 2 GPS watch', 'Tracks your route, elevation, and compass heading from your wrist.', 'Handy when your hands are busy with poles or a camera.'),
+    gear('amz-mapcase', 'Maps', 'Waterproof map case', 'Keeps a paper map dry and readable in coastal fog and rain.', 'Fold your map to show just today’s route before it goes in.'),
+    gear('amz-riteinrain', 'Notes', 'Rite in the Rain all-weather field notebook', 'Paper you can write on when it’s wet. A field-mapping classic.', 'Write each waypoint number next to a quick note. It makes your QGIS work easier later.'),
+], 'find')
++ gear_group('Satellite and radio', 'For places with no cell service, and for storms and emergencies.', [
+    gear('amz-inreach', 'Satellite', 'Garmin inReach Mini 2', 'Satellite texting, SOS, and tracking anywhere with a view of the sky. Needs a subscription.', 'Worth it if you hike alone or go off-trail in the backcountry.'),
+    gear('amz-inreach-messenger', 'Satellite', 'Garmin inReach Messenger', 'A simpler satellite texter that pairs with your phone. Needs a subscription.', 'A good choice if you navigate on your phone and only need texting and SOS.'),
+    gear('amz-zoleo', 'Satellite', 'ZOLEO satellite communicator', 'Satellite texting and SOS that switches between cell, Wi-Fi, and satellite. Needs a subscription.', 'Popular with people who want one phone number that works everywhere.'),
+    gear('amz-plb', 'Rescue', 'ACR ResQLink personal locator beacon', 'Sends an SOS to search and rescue by satellite. No subscription.', 'A one-button backup for emergencies only. Register it after you buy.'),
+    gear('amz-weather-radio', 'Radio', 'Midland ER310 emergency weather radio', 'NOAA weather alerts, a hand crank, solar charging, and a flashlight.', 'Great for camp, the car, or the house during North Coast storms.'),
+    gear('amz-walkie', 'Radio', 'Motorola Talkabout two-way radios', 'Keeps a group in touch on the trail where phones don’t work.', 'Pick a channel before you split up, and write it down.'),
+], 'sat')
++ gear_group('Power', 'GPS units, phones, and headlamps all need charging.', [
+    gear('amz-powerbank', 'Power', 'Anker portable power bank', 'Recharges a phone, headlamp, or satellite messenger on the trail.', 'Keep it in an inside pocket on cold days. Batteries drain faster in the cold.'),
+    gear('amz-solar', 'Power', 'Foldable solar charger panel', 'Charges devices from sunlight on longer trips.', 'Strap it to the top of your pack on sunny ridge hikes.'),
+    gear('amz-eneloop', 'Power', 'Panasonic eneloop rechargeable AA batteries', 'Rechargeable AAs for GPS units like the eTrex.', 'Always carry one spare set for your GPS.'),
+], 'power')
 + gear_group('Light and warmth', 'Days are short on the North Coast in winter, and the fog rolls in fast.', [
     gear('amz-headlamp', 'Light', 'Rechargeable motion-sensor headlamp (2-pack)', 'Hands-free light that charges by USB. A best seller in camping gear.', 'Use red-light mode to read a map at night without ruining your night vision.'),
     gear('amz-handwarmers', 'Warmth', 'Rechargeable hand warmers (2-pack)', 'Pocket warmers you can recharge instead of throwing away.', 'Cold fingers can’t work a GPS or a compass. Keep these in your jacket pocket.'),
-])
+    gear('amz-rainjacket', 'Clothing', 'Packable rain jacket', 'Light enough to carry every time, for fog, drizzle, and sudden rain.', 'Pick one with chest pockets that fit a folded map.'),
+    gear('amz-socks', 'Clothing', 'Merino wool hiking socks', 'Stay warm even when wet, and help prevent blisters.', 'Pack a dry pair for the drive home.'),
+], 'light')
 + gear_group('Water and safety', 'The small things that turn a bad day into an okay one.', [
     gear('amz-lifestraw', 'Water', 'LifeStraw personal water filter', 'Drink straight from a stream. Light enough to forget it’s there.', 'Mark creeks and springs as waypoints so you know where you can refill next time.'),
     gear('amz-sawyer', 'Water', 'Sawyer Mini water filter', 'A 2-ounce filter that screws onto a bottle or pouch.', 'Good for longer days when you need to filter more water.'),
+    gear('amz-bladder', 'Water', 'Hydration bladder (2–3 liter)', 'Sip water without stopping to dig in your pack.', 'Fill it the night before and keep it in the fridge.'),
     gear('amz-firstaid', 'Safety', 'Compact waterproof first aid kit', 'A small, organized kit for blisters, cuts, and scrapes.', 'Pack it at the top of your bag, not the bottom.'),
-])
+    gear('amz-bivvy', 'Safety', 'Emergency bivvy and space blankets', 'Weighs almost nothing and keeps you warm if you’re stuck overnight.', 'Lives in the bottom of my pack and never comes out.'),
+    gear('amz-whistle', 'Safety', 'Emergency survival whistle', 'Carries much farther than your voice if you need help.', 'Three short blasts means “help.” Teach your hiking partners.'),
+    gear('amz-bearbells', 'Safety', 'Bear bells', 'Lets wildlife know you’re coming on brushy trails.', 'Useful in thick coastal brush where you can’t see far ahead.'),
+], 'water')
 + gear_group('On the trail', 'For steep, muddy, rooty trails like the ones in the redwoods.', [
     gear('amz-poles', 'Support', 'Collapsible trekking poles with cork grips', 'Take strain off your knees on the way down.', 'A pole held upright next to a feature makes a handy scale in your field photos.'),
-])
+    gear('amz-daypack', 'Pack', 'Osprey hiking daypack', 'A comfortable pack with room for a map, layers, water, and gear.', 'Look for a side pocket you can reach without taking the pack off.'),
+    gear('amz-binoculars', 'Optics', 'Bushnell 8x42 binoculars', 'Spot trail markers, wildlife, and landmarks from a distance.', 'Use a distant landmark to check your compass heading.'),
+    gear('amz-phonemount', 'Phone', 'Shoulder-strap phone holder', 'Keeps your phone ready for maps and photos without a pocket dig.', 'Great for filming hands-free trail clips.'),
+], 'trail')
 + '  <div class="band reveal" style="margin-top:var(--space-16)">\n'
   '    <div><h2>Want a map of your favorite trail?</h2><p class="muted" style="margin-top:var(--space-2)">I make custom trail maps with trailheads, loops, and nearby routes.</p></div>\n'
   '    <a class="btn btn-primary" href="gallery.html">See trail map samples</a>\n'

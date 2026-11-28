@@ -330,3 +330,8 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 .tools--four { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 640px) { .tools--four { grid-template-columns: 1fr; } }
 .tools--four .tool .small { margin-top: auto; }
+
+/* Trail Gear jump links */
+.gear-jump { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
+.gear-jump a { padding: 6px 14px; border: 1px solid var(--color-border, rgba(0,0,0,.15)); border-radius: 999px; font-size: var(--text-xs); text-decoration: none; color: inherit; }
+.gear-jump a:hover { border-color: var(--color-brass); color: var(--color-brass); }
