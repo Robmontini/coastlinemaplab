@@ -676,7 +676,7 @@ page('before-you-buy.html', 'Before You Buy — Free soil story map for land buy
 
 # ------------------------------------------------------------------ ABOUT
 page('about.html', 'About Rob Montini — Coastline Map Labs',
-     'Rob Montini is a GIS and cartography student in Crescent City, California, making custom maps and teaching beginner QGIS.',
+     'Rob Montini is a Crescent City, California mapmaker trained in GIS, remote sensing, and cartography at College of the Redwoods and Cal Poly Humboldt.',
 '''
 <section class="page-hero night"><div class="wrap">
   <p class="eyebrow">About</p>
@@ -684,7 +684,7 @@ page('about.html', 'About Rob Montini — Coastline Map Labs',
 </div></section>
 <section class="section"><div class="wrap split split--wide-left">
   <div class="reveal">
-    <p>I’m Rob Montini, a GIS and cartography student based in Crescent City, California. I started Coastline Map Labs to turn what I’m learning into maps that help people make real decisions, like whether a piece of land will support a home, a garden, or a well-placed septic system.</p>
+    <p>My name is Rob Montini, and I’m based in Crescent City, California. I trained in GIS, remote sensing, and cartography at College of the Redwoods and Cal Poly Humboldt. I started Coastline Map Labs to turn what I’ve learned, and what I’m still learning, into maps that help people make real decisions, like whether a piece of land will support a home, a garden, or a well-placed septic system.</p>
     <p style="margin-top:var(--space-4)">My work spans QGIS cartography, soil and land analysis, 3D terrain maps, and StoryMaps. I’m also learning Python to automate GIS work. Through GIS Made Simple, I make short, calm, beginner-friendly lessons for people who want to make their own maps.</p>
     <p style="margin-top:var(--space-4)">If you need a map, a report, or a patient teacher, I’d love to hear from you.</p>
     <div class="btn-row" style="margin-top:var(--space-8)"><a class="btn btn-primary" href="contact.html">Work with me</a><a class="btn btn-ghost" href="services.html">See services</a></div>
@@ -692,6 +692,7 @@ page('about.html', 'About Rob Montini — Coastline Map Labs',
   <div class="reveal">
     <ul class="facts">
       <li><b>Based in</b><span>Crescent City, California</span></li>
+      <li><b>Training</b><span>GIS, remote sensing, and cartography at College of the Redwoods and Cal Poly Humboldt</span></li>
       <li><b>Tools</b><span>QGIS, ArcGIS Pro, StoryMaps, Python (learning)</span></li>
       <li><b>Specialties</b><span>Soil-suitability analysis, cartography, trail and park maps, 3D terrain</span></li>
       <li><b>Teaching</b><span>GIS Made Simple: beginner QGIS lessons and videos</span></li>
