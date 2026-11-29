@@ -175,7 +175,7 @@ f'''
     <div class="reveal">
       <p class="eyebrow">Who’s behind the maps</p>
       <h2 style="margin-block:var(--space-3) var(--space-4)">Hi, I’m Rob Montini.</h2>
-      <p>I’m a GIS and cartography student in Crescent City, California. I build maps in QGIS and ArcGIS Pro: soil and land analysis, trail and park maps, 3D terrain, and StoryMaps. I also teach beginners through GIS Made Simple, so every report I send comes with plain-English explanations.</p>
+      <p>I’m based in Crescent City, California, and trained in GIS, remote sensing, and cartography at College of the Redwoods and Cal Poly Humboldt. I build maps in QGIS and ArcGIS Pro: soil and land analysis, trail and park maps, 3D terrain, and StoryMaps. I also teach beginners through GIS Made Simple, so every report I send comes with plain-English explanations.</p>
       <p style="margin-top:var(--space-6)"><a href="about.html">More about me and my work →</a></p>
     </div>
     <div class="figure figure--night reveal" style="aspect-ratio:1"><img src="assets/brand/Coastline-Map-Labs-Icon-White-Clear.svg" alt="Coastline Map Labs compass rose" loading="lazy" width="280" height="280"></div>
