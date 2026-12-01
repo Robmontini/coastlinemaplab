@@ -72,8 +72,8 @@ def page(fname, title, desc, body, extra_head='', extra_js=''):
     </div>
   </div>
 </footer>
-<script src="config.js"></script>
-<script src="app.js" defer></script>
+<script src="config.js?v=2"></script>
+<script src="app.js?v=2" defer></script>
 {extra_js}
 </body>
 </html>
