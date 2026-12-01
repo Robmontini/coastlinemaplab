@@ -6,7 +6,7 @@
    ============================================================ */
 window.CML_CONFIG = {
   // Your business email (set up free forwarding at your domain registrar)
-  email: "hello@coastlinemaplab.com",
+  email: "robmontini5@gmail.com",
 
   // Optional: a Formspree (formspree.io) endpoint so the contact form
   // emails you directly, e.g. "https://formspree.io/f/abcd1234"
