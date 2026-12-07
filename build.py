@@ -10,7 +10,7 @@ def img(name, fallback):  # use a photo if present, else contour art
     return f'assets/img/{fallback}', False
 
 NAV = [('services.html', 'Services'), ('gallery.html', 'Map Gallery'), ('shop.html', 'Map Shop'), ('map-lab.html', 'Map Lab'),
-       ('before-you-buy.html', 'Free Story Map'), ('field-kit.html', 'Field Kit'), ('about.html', 'About')]
+       ('before-you-buy.html', 'Free Story Map'), ('trail-gear.html', 'Trail Gear & Cool Finds'), ('about.html', 'About')]
 
 def page(fname, title, desc, body, extra_head='', extra_js=''):
     links = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == fname else ""}>{t}</a>' for h, t in NAV)
@@ -543,11 +543,12 @@ def gear_group(title, intro, items, anchor=''):
 
 TRAIL_GEAR = (
 '<section class="page-hero night"><div class="wrap">\n'
-'  <p class="eyebrow">Trail Gear · As seen on my TikTok</p>\n'
-'  <h1>What a mapmaker carries on the trail.</h1>\n'
-'  <p class="lede">The navigation, safety, and trail gear I use when I hike and map redwood and coastal trails. Short, honest notes on why each one is in my pack.</p>\n'
+'  <p class="eyebrow">Trail Gear & Cool Finds</p>\n'
+'  <h1>Explore trail gear, navigation tools & outdoor finds.</h1>\n'
+'  <p class="lede">Browse practical gear for hiking, navigation, and outdoor adventures. Find useful ideas, compare options, and shop products through Amazon.</p>\n'
 '</div></section>\n'
 '<section class="section"><div class="wrap--narrow">\n'
+'  <p class="reveal" style="margin-bottom:1rem">Looking for GIS software and professional mapping tools? <a href="field-kit.html">Visit the original Field Kit →</a></p>\n'
 '  <p class="disclosure reveal"><span><strong>Affiliate disclosure.</strong> As an Amazon Associate I earn from qualifying purchases. If you buy through these links, I may earn a small commission at no extra cost to you. Check Amazon for today’s price.</span></p>\n'
 '  <nav class="gear-jump reveal" aria-label="Jump to a section"><a href="#find">Find your way</a><a href="#sat">Satellite &amp; radio</a><a href="#power">Power</a><a href="#light">Light &amp; warmth</a><a href="#water">Water &amp; safety</a><a href="#trail">On the trail</a></nav>\n'
 + gear_group('Find your way', 'A phone is great until the battery or signal quits. These are my backups.', [
