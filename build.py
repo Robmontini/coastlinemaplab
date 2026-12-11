@@ -20,6 +20,7 @@ def page(fname, title, desc, body, extra_head='', extra_js=''):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="p:domain_verify" content="f3fccd0bf19559b4178441e2f3d70f5a"/>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
