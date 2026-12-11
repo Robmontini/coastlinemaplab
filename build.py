@@ -73,8 +73,8 @@ def page(fname, title, desc, body, extra_head='', extra_js=''):
     </div>
   </div>
 </footer>
-<script src="config.js?v=2"></script>
-<script src="app.js?v=2" defer></script>
+<script src="config.js?v=3"></script>
+<script src="app.js?v=3" defer></script>
 {extra_js}
 </body>
 </html>
@@ -494,11 +494,11 @@ page('field-kit.html', 'Field Kit — GIS software & gear — Coastline Map Labs
 f'''
 <section class="page-hero night"><div class="wrap">
   <p class="eyebrow">Field Kit</p>
-  <h1>The software and gear I actually use for mapping.</h1>
+  <h1>The software and gear I recommend for mapping.</h1>
   <p class="lede">Honest picks for beginners and working mapmakers, with a note on why each one earns a place.</p>
 </div></section>
 <section class="section"><div class="wrap--narrow">
-  <p class="disclosure reveal"><span><strong>Affiliate disclosure.</strong> Some links below are affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. Free tools are listed because they’re good, not because they pay.</span></p>
+  <p class="disclosure reveal"><span><strong>Affiliate disclosure.</strong> Some links below are affiliate links. As an Amazon Associate I earn from qualifying purchases. If you buy through them, I may earn a small commission at no extra cost to you. Free tools are listed because they’re good, not because they pay.</span></p>
 
   <p class="reveal" style="margin-top:var(--space-6)">Heading outside? See my <a href="trail-gear.html">Trail Gear picks</a> for hiking and field mapping.</p>
 
